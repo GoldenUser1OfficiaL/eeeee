@@ -1,0 +1,25 @@
+<div class="card">
+  <p>Press the button to hear a sound:</p>
+  <button id="playSoundBtn" class="btn">Play Sound</button>
+
+  <!-- Simple embedded audio -->
+  <audio id="soundEffect">
+    <source src="https://www.soundjay.com/button/sounds/button-16.wav" type="audio/wav">
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
+<script>
+  var playBtn = document.getElementById('playSoundBtn');
+  var sound = document.getElementById('soundEffect');
+
+  playBtn.onclick = function(e) {
+    e.preventDefault();
+    try {
+      sound.currentTime = 0; // rewind
+      sound.play();
+    } catch (err) {
+      alert("Audio failed to play. Your 3DS may require a button press.");
+    }
+  };
+</script>
